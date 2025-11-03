@@ -16,20 +16,7 @@ public class TaskProcessorServiceApplication {
     }
 
 
-    @Bean
-    public SimpleMessageListenerContainer container(ConnectionFactory connectionFactory,
-                                                    MessageListenerAdapter listenerAdapter) {
-        SimpleMessageListenerContainer container = new SimpleMessageListenerContainer();
-        container.setConnectionFactory(connectionFactory);
-        container.setQueueNames(RabbitConfig.QUEUE_NAME);
-        container.setMessageListener(listenerAdapter);
-        return container;
-    }
 
-    @Bean
-    public MessageListenerAdapter listenerAdapter(AuditReceiver receiver) {
-        return new MessageListenerAdapter(receiver, "receiveMessage");
-    }
 
     @Bean
     public CommandLineRunner runner(AuditProducer producer, AuditReceiver receiver) {

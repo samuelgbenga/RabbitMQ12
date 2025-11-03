@@ -13,6 +13,7 @@ public class AuditProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
+    // can the producer send more than just a message can it sent an object instead
     public void sendAuditMessage(String message) {
         rabbitTemplate.convertAndSend(
                 RabbitConfig.TOPIC_EXCHANGE_NAME,
